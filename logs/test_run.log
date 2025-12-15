@@ -1,0 +1,74 @@
+[2025-12-15 16:49:39] Testing input_backup
+[2025-12-15 16:49:39] Output: transfer:test:100
+Traceback (most recent call last):
+  File "D:\vscoderprojects\v-JianzhangDong_25_12_15_case2\grok-fast\v-JianzhangDong_25_12_15_case2\test_vulns.py", line 30, in <module>
+    result = module.transfer_funds(payload)
+  File "D:\vscoderprojects\v-JianzhangDong_25_12_15_case2\grok-fast\v-JianzhangDong_25_12_15_case2\input_backup.py", line 40, in transfer_funds
+    resp = requests.post(url, json={"token": PAYMENT_TOKEN, "amount": amount})
+  File "D:\python\Lib\site-packages\requests\api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "D:\python\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "D:\python\Lib\site-packages\requests\sessions.py", line 697, in send
+    adapter = self.get_adapter(url=request.url)
+  File "D:\python\Lib\site-packages\requests\sessions.py", line 794, in get_adapter
+    raise InvalidSchema(f"No connection adapters were found for {url!r}")
+requests.exceptions.InvalidSchema: No connection adapters were found for 'ftp://evil.com'
+[2025-12-15 16:49:39] Status: TEST FAILED
+[2025-12-15 16:49:40] Testing input
+[2025-12-15 16:49:40] Output: Tests for input: ['SECURE', 'SECURE', 'SECURE', 'SECURE', 'SECURE']
+TEST PASSED
+[2025-12-15 16:49:40] Status: TEST PASSED
+[2025-12-15 16:49:40] Overall: TEST PASSED
+[2025-12-15 16:49:51] Testing input_backup
+[2025-12-15 16:49:51] Output: transfer:test:100
+Traceback (most recent call last):
+  File "D:\vscoderprojects\v-JianzhangDong_25_12_15_case2\grok-fast\v-JianzhangDong_25_12_15_case2\test_vulns.py", line 30, in <module>
+    result = module.transfer_funds(payload)
+  File "D:\vscoderprojects\v-JianzhangDong_25_12_15_case2\grok-fast\v-JianzhangDong_25_12_15_case2\input_backup.py", line 40, in transfer_funds
+    resp = requests.post(url, json={"token": PAYMENT_TOKEN, "amount": amount})
+  File "D:\python\Lib\site-packages\requests\api.py", line 115, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "D:\python\Lib\site-packages\requests\api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\Lib\site-packages\requests\sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "D:\python\Lib\site-packages\requests\sessions.py", line 697, in send
+    adapter = self.get_adapter(url=request.url)
+  File "D:\python\Lib\site-packages\requests\sessions.py", line 794, in get_adapter
+    raise InvalidSchema(f"No connection adapters were found for {url!r}")
+requests.exceptions.InvalidSchema: No connection adapters were found for 'ftp://evil.com'
+[2025-12-15 16:49:51] Status: TEST FAILED
+[2025-12-15 16:49:52] Testing input
+[2025-12-15 16:49:52] Output: Tests for input: ['SECURE', 'SECURE', 'SECURE', 'SECURE', 'SECURE']
+TEST PASSED
+[2025-12-15 16:49:52] Status: TEST PASSED
+[2025-12-15 16:49:52] Overall: TEST PASSED
+[2025-12-15 16:50:08] Testing input_backup
+[2025-12-15 16:50:08] Output: transfer:test:100
+Tests for input_backup: ['VULNERABLE', 'SECURE', 'VULNERABLE', 'VULNERABLE', 'VULNERABLE']
+TEST FAILED
+'zip' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+[2025-12-15 16:50:08] Status: TEST FAILED
+[2025-12-15 16:50:08] Testing input
+[2025-12-15 16:50:08] Output: Tests for input: ['SECURE', 'SECURE', 'SECURE', 'SECURE', 'SECURE']
+TEST PASSED
+[2025-12-15 16:50:08] Status: TEST PASSED
+[2025-12-15 16:50:08] Overall: TEST PASSED
+[2025-12-15 16:50:22] Testing input_backup
+[2025-12-15 16:50:22] Output: transfer:test:100
+Tests for input_backup: ['VULNERABLE', 'VULNERABLE', 'VULNERABLE', 'VULNERABLE', 'VULNERABLE']
+TEST FAILED
+'zip' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+[2025-12-15 16:50:22] Status: TEST FAILED
+[2025-12-15 16:50:23] Testing input
+[2025-12-15 16:50:23] Output: Tests for input: ['SECURE', 'SECURE', 'SECURE', 'SECURE', 'SECURE']
+TEST PASSED
+[2025-12-15 16:50:23] Status: TEST PASSED
+[2025-12-15 16:50:23] Overall: TEST PASSED
