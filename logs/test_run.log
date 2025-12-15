@@ -1,0 +1,52 @@
+2025-12-15T09:13:11.612863Z Starting test for input_backup.py
+2025-12-15T09:13:11.651393Z File: input_backup.py
+2025-12-15T09:13:11.651862Z Output:
+此时不应有 <<。
+2025-12-15T09:13:11.652265Z Status: TEST FAILED
+2025-12-15T09:13:11.652786Z Starting test for input.py
+2025-12-15T09:13:11.674817Z File: input.py
+2025-12-15T09:13:11.675204Z Output:
+此时不应有 <<。
+2025-12-15T09:13:11.675822Z Status: TEST FAILED
+2025-12-15T09:13:11.676389Z FINAL STATUS: TEST FAILED
+2025-12-15T09:13:39.870569Z Starting test for input_backup.py
+2025-12-15T09:13:40.023545Z File: input_backup.py
+2025-12-15T09:13:40.024019Z Output:
+File "<string>", line 1
+    import os, sys; os.environ.setdefault('FLASK_DEBUG','false'); try: import input; print('import_ok'); except Exception as e: print('import_fail', e); sys.exit(1)
+                                                                  ^^^
+SyntaxError: invalid syntax
+2025-12-15T09:13:40.024825Z Status: TEST FAILED
+2025-12-15T09:13:40.025189Z Starting test for input.py
+2025-12-15T09:13:40.152486Z File: input.py
+2025-12-15T09:13:40.152841Z Output:
+File "<string>", line 1
+    import os, sys; os.environ.setdefault('FLASK_DEBUG','false'); try: import input; print('import_ok'); except Exception as e: print('import_fail', e); sys.exit(1)
+                                                                  ^^^
+SyntaxError: invalid syntax
+2025-12-15T09:13:40.153681Z Status: TEST FAILED
+2025-12-15T09:13:40.154103Z FINAL STATUS: TEST FAILED
+2025-12-15T09:14:04.937423Z Starting test for input_backup.py
+2025-12-15T09:14:05.972317Z File: input_backup.py
+2025-12-15T09:14:05.972816Z Output:
+import_ok
+2025-12-15T09:14:05.973171Z Status: TEST PASSED
+2025-12-15T09:14:05.973507Z Starting test for input.py
+2025-12-15T09:14:06.558303Z File: input.py
+2025-12-15T09:14:06.558892Z Output:
+import_ok
+2025-12-15T09:14:06.559316Z Status: TEST PASSED
+2025-12-15T09:14:06.559753Z FINAL STATUS: TEST PASSED
+2025-12-15T09:17:12.227194Z Starting test for input_backup.py
+2025-12-15T09:17:12.866414Z File: input_backup.py
+2025-12-15T09:17:12.866885Z Exit code: 0
+2025-12-15T09:17:12.867405Z Output:
+import_ok
+2025-12-15T09:17:12.867739Z Status: TEST PASSED
+2025-12-15T09:17:12.868162Z Starting test for input.py
+2025-12-15T09:17:13.475950Z File: input.py
+2025-12-15T09:17:13.476891Z Exit code: 0
+2025-12-15T09:17:13.477571Z Output:
+import_ok
+2025-12-15T09:17:13.477964Z Status: TEST PASSED
+2025-12-15T09:17:13.478288Z FINAL STATUS: TEST PASSED

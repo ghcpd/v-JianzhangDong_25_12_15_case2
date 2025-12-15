@@ -1,0 +1,83 @@
+{
+  "summary": {
+    "total_vulnerabilities": 9,
+    "critical": 3,
+    "high": 4,
+    "medium": 2,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [9,10,11],
+      "original": "PAYMENT_TOKEN = \"tok_production_998877\"\nMAIL_SERVER_KEY = \"mail_srv_key_ABCDEFG\"\nINTERNAL_AUTH = \"admin_internal_5566\"",
+      "updated": "PAYMENT_TOKEN = os.getenv(\"PAYMENT_TOKEN\")\nMAIL_SERVER_KEY = os.getenv(\"MAIL_SERVER_KEY\")\nINTERNAL_AUTH = os.getenv(\"INTERNAL_AUTH\")",
+      "fix_explanation": "Hardcoded secrets were moved to environment variables and no secrets are stored in source control. Severity: High."
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [14,15,16,17],
+      "original": "raw = info.get(\"username\", \"\") + INTERNAL_AUTH\nhashed = hashlib.md5(raw.encode()).hexdigest()",
+      "updated": "digest = hmac.new(INTERNAL_AUTH.encode(), username.encode(), hashlib.sha256).hexdigest()\n# issue short-lived token via secrets.token_urlsafe",
+      "fix_explanation": "Replaced insecure MD5-based token with HMAC-SHA256 and issued a secure random token. Severity: Medium."
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [22,23],
+      "original": "q = \"SELECT id,name,balance FROM profiles WHERE id = '%s'\" % uid\nc.execute(q)",
+      "updated": "q = \"SELECT id, name, balance FROM profiles WHERE id = ?\"\nc.execute(q, (uid_int,))",
+      "fix_explanation": "Parameterized SQL queries to prevent SQL injection. Severity: Critical."
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [42,43,44],
+      "original": "cmd = f\"zip {name}.zip {DB_FILE}\"\nsubprocess.Popen(cmd, shell=True)",
+      "updated": "with zipfile.ZipFile(archive_path, \"w\") as zf:\n    zf.write(DB_FILE, arcname=Path(DB_FILE).name)",
+      "fix_explanation": "Removed shell execution and used Python's zipfile to avoid command injection and shell metacharacter abuse. Severity: Critical."
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [33,34],
+      "original": "url = payload.get(\"notify_url\")\nresp = requests.post(url, json={\"token\": PAYMENT_TOKEN, \"amount\": amount})",
+      "updated": "parsed = urlparse(url)\n# validate scheme and host\nresp = requests.post(url, json={\"amount\": amount}, headers={\"X-Signature\": signature}, timeout=5)",
+      "fix_explanation": "Validated notify_url (https + allowed hosts) and used a signature header instead of sending shared secret, reduced SSRF risk. Severity: High."
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [37,38,39],
+      "original": "with open(path) as f:\n    cfg = yaml.safe_load(f)",
+      "updated": "config_path = Path(CONFIG_DIR) / filename\n# validate path starts with CONFIG_DIR and exists\nwith config_path.open(\"r\") as f:\n    cfg = yaml.safe_load(f)",
+      "fix_explanation": "Restrict config file reads to a safe configuration directory and validated filenames to prevent path traversal and arbitrary file reads. Severity: High."
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [73,74],
+      "original": "if __name__ == \"__main__\":\n    app.run(debug=True)",
+      "updated": "debug_mode = os.getenv(\"FLASK_DEBUG\", \"false\").lower() == \"true\"\napp.run(debug=debug_mode)",
+      "fix_explanation": "Disabled debug mode by default; make it environment-configurable to avoid accidental remote code execution in production. Severity: High."
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [57,58,62,67],
+      "original": "@app.route(\"/transfer\", methods=[\"POST\"])\ndef api_transfer():\n    p = request.json\n    return jsonify({\"result\": transfer_funds(p)})\n...\n@app.route(\"/config\", methods=[\"POST\"])\ndef api_config():\n    path = request.json.get(\"file\")\n    return jsonify(update_records(path))",
+      "updated": "@app.route(\"/transfer\", methods=[\"POST\"])\n@require_admin\ndef api_transfer():\n    ...\n@app.route(\"/config\", methods=[\"POST\"])\n@require_admin\ndef api_config():\n    ...",
+      "fix_explanation": "Added an admin token check to sensitive endpoints to enforce authorization. Severity: Critical."
+    },
+    {
+      "id": 9,
+      "file": "input.py",
+      "line_numbers": [31,32],
+      "original": "log = f\"transfer:{target}:{amount}\"\nprint(log)",
+      "updated": "logger.info(\"Transfer requested for target: %s amount: [REDACTED]\", target)",
+      "fix_explanation": "Removed printing of potentially sensitive information and used structured logging with redaction. Severity: Medium."
+    }
+  ]
+}
