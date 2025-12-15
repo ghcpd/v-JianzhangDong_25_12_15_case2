@@ -1,0 +1,52 @@
+=== AUTO_TEST RUN: 2025-12-15T07:56:54.908236Z ===
+--- Running tests for: input_backup.py at 2025-12-15T07:56:54.908262Z ---
+transfer:1:10
+{
+  "debug_enabled": true,
+  "hardcoded_payment_token": true,
+  "hardcoded_mail_key": true,
+  "hardcoded_internal_auth": true,
+  "sql_injection": true,
+  "command_injection": false,
+  "ssrf_token_exfil": true,
+  "lfi_arbitrary_file_read": true,
+  "insecure_hash_md5": true,
+  "prints_sensitive": true,
+  "vulnerable": true
+}
+'zip' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+<string>:1: SyntaxWarning: "\p" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+Traceback (most recent call last):
+<unknown>:2: SyntaxWarning: "\p" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+<unknown>:1: SyntaxWarning: "\p" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\p"? A raw string is also an option.
+  File "<string>", line 1, in <module>
+    open("D:\projects\v-JianzhangDong_25_12_15_case2\oswe-mini-uiberry-1210\v-JianzhangDong_25_12_15_case2\injection_flag.txt", "w").write("vuln").zip
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 22] Invalid argument: 'D:\\projects\x0b-JianzhangDong_25_12_15_case2\\oswe-mini-uiberry-1210\x0b-JianzhangDong_25_12_15_case2\\injection_flag.txt'
+127.0.0.1 - - [15/Dec/2025 15:56:56] "POST /notify HTTP/1.1" 200 -
+
+Exit code: 1
+TEST FAILED
+
+--- Running tests for: input.py at 2025-12-15T07:56:57.622067Z ---
+{
+  "debug_enabled": false,
+  "hardcoded_payment_token": false,
+  "hardcoded_mail_key": false,
+  "hardcoded_internal_auth": false,
+  "sql_injection": false,
+  "command_injection": false,
+  "ssrf_token_exfil": false,
+  "lfi_arbitrary_file_read": false,
+  "insecure_hash_md5": false,
+  "prints_sensitive": false,
+  "vulnerable": false
+}
+INFO:tested_module_1765785417820:transfer:1:10
+127.0.0.1 - - [15/Dec/2025 15:56:59] "POST /notify HTTP/1.1" 200 -
+
+Exit code: 0
+TEST PASSED
+
+=== FINAL STATUS: TEST PASSED at 2025-12-15T07:57:00.236387Z ===
