@@ -1,0 +1,93 @@
+{
+  "summary": {
+    "total_vulnerabilities": 7,
+    "critical": 3,
+    "high": 3,
+    "medium": 1,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [25],
+      "vulnerability_type": "SQL Injection",
+      "severity": "CRITICAL",
+      "original": "q = \"SELECT id,name,balance FROM profiles WHERE id = '%s'\" % uid\nc.execute(q)",
+      "updated": "q = \"SELECT id, name, balance FROM profiles WHERE id = ?\"\nc.execute(q, (uid,))",
+      "fix_explanation": "Replaced unsafe string interpolation with parameterized queries (prepared statements). This prevents attackers from injecting malicious SQL code through the uid parameter. The updated code uses placeholders (?) and passes parameters separately to sqlite3, ensuring proper escaping."
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [38],
+      "vulnerability_type": "Command Injection",
+      "severity": "CRITICAL",
+      "original": "cmd = f\"zip {name}.zip {DB_FILE}\"\nsubprocess.Popen(cmd, shell=True)",
+      "updated": "cmd = [\"zip\", f\"{name}.zip\", DB_FILE]\nresult = subprocess.run(cmd, check=True, capture_output=True)",
+      "fix_explanation": "Removed shell=True which was the primary cause of command injection vulnerability. Changed from Popen to subprocess.run with a list of arguments instead of a string. This prevents shell metacharacter interpretation. Additionally, added input validation for the 'name' parameter to ensure only alphanumeric characters and underscores are allowed."
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [13, 14, 15],
+      "vulnerability_type": "Hardcoded Secrets",
+      "severity": "CRITICAL",
+      "original": "PAYMENT_TOKEN = \"tok_production_998877\"\nMAIL_SERVER_KEY = \"mail_srv_key_ABCDEFG\"\nINTERNAL_AUTH = \"admin_internal_5566\"",
+      "updated": "PAYMENT_TOKEN = os.environ.get(\"PAYMENT_TOKEN\", \"\")\nMAIL_SERVER_KEY = os.environ.get(\"MAIL_SERVER_KEY\", \"\")\nINTERNAL_AUTH = os.environ.get(\"INTERNAL_AUTH\", \"\")",
+      "fix_explanation": "Moved hardcoded secrets from source code to environment variables. This prevents accidental exposure of sensitive credentials when code is committed to version control. Secrets should be injected at runtime from secure configuration management systems (like AWS Secrets Manager, HashiCorp Vault, or Kubernetes secrets)."
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [34],
+      "vulnerability_type": "Path Traversal (Directory Traversal)",
+      "severity": "CRITICAL",
+      "original": "with open(path) as f:\n    cfg = yaml.safe_load(f)",
+      "updated": "config_path = Path(path).resolve()\nallowed_path = ALLOWED_CONFIG_DIR.resolve()\nif not str(config_path).startswith(str(allowed_path)):\n    return {\"error\": \"Access denied\"}\nwith open(config_path) as f:\n    cfg = yaml.safe_load(f)",
+      "fix_explanation": "Added path validation to restrict file access to a specific directory (ALLOWED_CONFIG_DIR). The code now resolves both paths to their absolute forms and checks that the requested file is within the allowed directory. This prevents attackers from using '../' sequences to access files outside the intended directory."
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [31, 32],
+      "vulnerability_type": "Server-Side Request Forgery (SSRF)",
+      "severity": "HIGH",
+      "original": "url = payload.get(\"notify_url\")\nresp = requests.post(url, json={...})",
+      "updated": "if not validate_url(notify_url):\n    return {\"error\": \"Invalid notification URL\"}\nresp = requests.post(notify_url, json={...}, timeout=10)",
+      "fix_explanation": "Added URL validation function (validate_url) that enforces HTTPS-only connections and blocks requests to internal IP addresses (localhost, 192.168.*, 10.*, 172.*). This prevents attackers from using the application to make requests to internal services. Also added a timeout parameter to prevent hanging requests."
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [19],
+      "vulnerability_type": "Weak Cryptographic Hash",
+      "severity": "HIGH",
+      "original": "hashed = hashlib.md5(raw.encode()).hexdigest()",
+      "updated": "hashed = bcrypt.hashpw(raw, bcrypt.gensalt(rounds=12)).decode()",
+      "fix_explanation": "Replaced MD5 (cryptographically broken algorithm) with bcrypt. MD5 is vulnerable to collision attacks and is not suitable for password hashing. bcrypt is a slow, salted hash function specifically designed for password storage and is resistant to brute-force attacks. The 12 rounds provide a good balance between security and performance."
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [52],
+      "vulnerability_type": "Debug Mode Enabled in Production",
+      "severity": "HIGH",
+      "original": "app.run(debug=True)",
+      "updated": "DEBUG_MODE = os.environ.get(\"FLASK_DEBUG\", \"False\").lower() == \"true\"\napp.run(debug=DEBUG_MODE)",
+      "fix_explanation": "Debug mode is now controlled by the FLASK_DEBUG environment variable instead of being hardcoded to True. Debug mode in production exposes sensitive information, allows interactive debugger access, and should never be enabled. This change ensures debug mode is disabled by default and only enabled when explicitly set via environment variable."
+    }
+  ],
+  "security_recommendations": [
+    "Use a secrets management system (AWS Secrets Manager, HashiCorp Vault, Kubernetes Secrets) for production deployments",
+    "Implement rate limiting on all API endpoints to prevent brute-force attacks",
+    "Add input validation and sanitization for all user inputs",
+    "Implement logging and monitoring for security-sensitive operations",
+    "Use HTTPS/TLS for all communications",
+    "Add authentication and authorization checks to all endpoints",
+    "Consider using a Web Application Firewall (WAF)",
+    "Conduct regular security audits and penetration testing",
+    "Keep all dependencies up-to-date with security patches",
+    "Implement CSRF protection for state-changing operations"
+  ]
+}

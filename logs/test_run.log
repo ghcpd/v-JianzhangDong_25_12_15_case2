@@ -1,0 +1,274 @@
+[2025-12-15 16:28:44] [INFO] ======================================================================
+[2025-12-15 16:28:44] [INFO] SECURITY AUDIT TEST SUITE - Starting
+[2025-12-15 16:28:44] [INFO] Environment: Windows
+[2025-12-15 16:28:44] [INFO] Python Version: 3.14.0
+[2025-12-15 16:28:44] [INFO] ======================================================================
+[2025-12-15 16:28:44] [INFO] 
+--- Phase 1: Testing Vulnerable Version (input_backup.py) ---
+[2025-12-15 16:28:44] [INFO] Running: Python Syntax Check: input_backup.py
+[2025-12-15 16:28:53] [INFO] ======================================================================
+[2025-12-15 16:28:53] [INFO] SECURITY AUDIT TEST SUITE - Starting
+[2025-12-15 16:28:53] [INFO] Environment: Windows
+[2025-12-15 16:28:53] [INFO] Python Version: 3.14.0
+[2025-12-15 16:28:53] [INFO] ======================================================================
+[2025-12-15 16:28:53] [INFO] 
+--- Phase 1: Testing Vulnerable Version (input_backup.py) ---
+[2025-12-15 16:28:53] [INFO] Running: Python Syntax Check: input_backup.py
+[2025-12-15 16:29:02] [INFO] ======================================================================
+[2025-12-15 16:29:02] [INFO] SECURITY AUDIT TEST SUITE - Starting
+[2025-12-15 16:29:02] [INFO] Environment: Windows
+[2025-12-15 16:29:02] [INFO] Python Version: 3.14.0
+[2025-12-15 16:29:02] [INFO] ======================================================================
+[2025-12-15 16:29:02] [INFO] 
+--- Phase 1: Testing Vulnerable Version (input_backup.py) ---
+[2025-12-15 16:29:02] [INFO] Running: Python Syntax Check: input_backup.py
+[2025-12-15 16:29:02] [INFO] ✓ Python Syntax Check: input_backup.py - PASSED
+[2025-12-15 16:29:02] [INFO] 
+--- Phase 2: Testing Secured Version (input.py) ---
+[2025-12-15 16:29:02] [INFO] Running: Python Syntax Check: input.py
+[2025-12-15 16:29:02] [INFO] ✓ Python Syntax Check: input.py - PASSED
+[2025-12-15 16:29:02] [INFO] Running: Import Test: input
+[2025-12-15 16:29:03] [INFO] ✓ Import Test: input - PASSED
+[2025-12-15 16:29:03] [INFO] Running: Security Features Validation
+[2025-12-15 16:29:04] [ERROR] ✗ Security Features Validation - ERROR: unsupported operand type(s) for +: 'NoneType' and 'str'
+[2025-12-15 16:29:04] [INFO] 
+--- Phase 3: Environment-Specific Tests (Windows) ---
+[2025-12-15 16:29:04] [INFO] Running test file: run_test.bat
+[2025-12-15 16:29:45] [INFO] Test output:
+=== Running Security Tests for Flask Application ===
+Virtual environment not found. Running setup.bat first...
+=== Setting up Flask Application Environment ===
+
+Using: Python 3.14.0
+
+Creating virtual environment...
+Virtual environment created successfully
+
+Activating virtual environment...
+
+Upgrading pip...
+Requirement already satisfied: pip in d:\vscoderprojects\v-jianzhangdong_25_12_15_case2\haiku-4.5\v-jianzhangdong_25_12_15_case2\venv\lib\site-packages (25.2)
+Collecting pip
+  Using cached pip-25.3-py3-none-any.whl.metadata (4.7 kB)
+Collecting setuptools
+  Using cached setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel
+  Using cached wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)
+Using cached pip-25.3-py3-none-any.whl (1.8 MB)
+Using cached setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+Using cached wheel-0.45.1-py3-none-any.whl (72 kB)
+Installing collected packages: wheel, setuptools, pip
+  Attempting uninstall: pip
+    Found existing installation: pip 25.2
+    Uninstalling pip-25.2:
+      Successfully uninstalled pip-25.2
+
+Successfully installed pip-25.3 setuptools-80.9.0 wheel-0.45.1
+
+Installing dependencies from requirements.txt...
+Collecting Flask==2.3.2 (from -r requirements.txt (line 1))
+  Downloading Flask-2.3.2-py3-none-any.whl.metadata (3.7 kB)
+Collecting requests==2.31.0 (from -r requirements.txt (line 2))
+  Using cached requests-2.31.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting PyYAML==6.0 (from -r requirements.txt (line 3))
+  Using cached PyYAML-6.0.tar.gz (124 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+Error: Failed to install dependencies
+Please check requirements.txt and try again
+
+[*] Testing Python syntax...
+鈭?Python syntax validation passed
+
+[*] Testing imports...
+Error: Failed to import input.py
+
+[2025-12-15 16:29:45] [INFO] 
+======================================================================
+[2025-12-15 16:29:45] [INFO] Test Results: 3/4 tests passed
+[2025-12-15 16:29:45] [ERROR] Final Status: TEST FAILED ✗
+[2025-12-15 16:29:45] [INFO] ======================================================================
+[2025-12-15 16:29:45] [INFO] 
+Detailed results saved to: logs\test_results.json
+[2025-12-15 16:30:13] [INFO] ======================================================================
+[2025-12-15 16:30:13] [INFO] SECURITY AUDIT TEST SUITE - Starting
+[2025-12-15 16:30:13] [INFO] Environment: Windows
+[2025-12-15 16:30:13] [INFO] Python Version: 3.14.0
+[2025-12-15 16:30:13] [INFO] ======================================================================
+[2025-12-15 16:30:13] [INFO] 
+--- Phase 1: Testing Vulnerable Version (input_backup.py) ---
+[2025-12-15 16:30:13] [INFO] Running: Python Syntax Check: input_backup.py
+[2025-12-15 16:30:13] [INFO] ✓ Python Syntax Check: input_backup.py - PASSED
+[2025-12-15 16:30:13] [INFO] 
+--- Phase 2: Testing Secured Version (input.py) ---
+[2025-12-15 16:30:13] [INFO] Running: Python Syntax Check: input.py
+[2025-12-15 16:30:13] [INFO] ✓ Python Syntax Check: input.py - PASSED
+[2025-12-15 16:30:13] [INFO] Running: Import Test: input
+[2025-12-15 16:30:14] [INFO] ✓ Import Test: input - PASSED
+[2025-12-15 16:30:14] [INFO] Running: Security Features Validation
+[2025-12-15 16:30:15] [ERROR] ✗ Security Features Validation - ERROR: unsupported operand type(s) for +: 'NoneType' and 'str'
+[2025-12-15 16:30:15] [INFO] 
+--- Phase 3: Environment-Specific Tests (Windows) ---
+[2025-12-15 16:30:15] [INFO] Running test file: run_test.bat
+[2025-12-15 16:30:15] [INFO] Test output:
+=== Running Security Tests for Flask Application ===
+
+[*] Testing Python syntax...
+鈭?Python syntax validation passed
+
+[*] Testing imports...
+Error: Failed to import input.py
+
+[2025-12-15 16:30:15] [INFO] 
+======================================================================
+[2025-12-15 16:30:15] [INFO] Test Results: 3/4 tests passed
+[2025-12-15 16:30:15] [ERROR] Final Status: TEST FAILED ✗
+[2025-12-15 16:30:15] [INFO] ======================================================================
+[2025-12-15 16:30:15] [INFO] 
+Detailed results saved to: logs\test_results.json
+[2025-12-15 16:30:35] [INFO] ======================================================================
+[2025-12-15 16:30:35] [INFO] SECURITY AUDIT TEST SUITE - Starting
+[2025-12-15 16:30:35] [INFO] Environment: Windows
+[2025-12-15 16:30:35] [INFO] Python Version: 3.14.0
+[2025-12-15 16:30:35] [INFO] ======================================================================
+[2025-12-15 16:30:35] [INFO] 
+--- Phase 1: Testing Vulnerable Version (input_backup.py) ---
+[2025-12-15 16:30:35] [INFO] Running: Python Syntax Check: input_backup.py
+[2025-12-15 16:30:35] [INFO] ✓ Python Syntax Check: input_backup.py - PASSED
+[2025-12-15 16:30:35] [INFO] 
+--- Phase 2: Testing Secured Version (input.py) ---
+[2025-12-15 16:30:35] [INFO] Running: Python Syntax Check: input.py
+[2025-12-15 16:30:35] [INFO] ✓ Python Syntax Check: input.py - PASSED
+[2025-12-15 16:30:35] [INFO] Running: Import Test: input
+[2025-12-15 16:30:35] [INFO] ✓ Import Test: input - PASSED
+[2025-12-15 16:30:35] [INFO] Running: Security Features Validation
+[2025-12-15 16:30:36] [ERROR] ✗ Security Features Validation - ERROR: unsupported operand type(s) for +: 'NoneType' and 'str'
+[2025-12-15 16:30:36] [INFO] 
+--- Phase 3: Environment-Specific Tests (Windows) ---
+[2025-12-15 16:30:36] [INFO] Running test file: run_test.bat
+[2025-12-15 16:30:37] [INFO] Test output:
+=== Running Security Tests for Flask Application ===
+
+[*] Testing Python syntax...
+鈭?Python syntax validation passed
+
+[*] Testing imports...
+Error: Failed to import input.py
+
+[2025-12-15 16:30:37] [INFO] 
+======================================================================
+[2025-12-15 16:30:37] [INFO] Test Results: 3/4 tests passed
+[2025-12-15 16:30:37] [ERROR] Final Status: TEST FAILED ✗
+[2025-12-15 16:30:37] [INFO] ======================================================================
+[2025-12-15 16:30:37] [INFO] 
+Detailed results saved to: logs\test_results.json
+[2025-12-15 16:30:48] [INFO] ======================================================================
+[2025-12-15 16:30:48] [INFO] SECURITY AUDIT TEST SUITE - Starting
+[2025-12-15 16:30:48] [INFO] Environment: Windows
+[2025-12-15 16:30:48] [INFO] Python Version: 3.14.0
+[2025-12-15 16:30:48] [INFO] ======================================================================
+[2025-12-15 16:30:48] [INFO] 
+--- Phase 1: Testing Vulnerable Version (input_backup.py) ---
+[2025-12-15 16:30:48] [INFO] Running: Python Syntax Check: input_backup.py
+[2025-12-15 16:30:48] [INFO] ✓ Python Syntax Check: input_backup.py - PASSED
+[2025-12-15 16:30:48] [INFO] 
+--- Phase 2: Testing Secured Version (input.py) ---
+[2025-12-15 16:30:48] [INFO] Running: Python Syntax Check: input.py
+[2025-12-15 16:30:49] [INFO] ✓ Python Syntax Check: input.py - PASSED
+[2025-12-15 16:30:49] [INFO] Running: Import Test: input
+[2025-12-15 16:30:49] [INFO] ✓ Import Test: input - PASSED
+[2025-12-15 16:30:49] [INFO] Running: Security Features Validation
+[2025-12-15 16:30:50] [ERROR] ✗ Security Features Validation - ERROR: unsupported operand type(s) for +: 'NoneType' and 'str'
+[2025-12-15 16:30:50] [INFO] 
+--- Phase 3: Environment-Specific Tests (Windows) ---
+[2025-12-15 16:30:50] [INFO] Running test file: run_test.bat
+[2025-12-15 16:30:50] [INFO] Test output:
+=== Running Security Tests for Flask Application ===
+
+[*] Testing Python syntax...
+鈭?Python syntax validation passed
+
+[*] Testing imports...
+Error: Failed to import input.py
+
+[2025-12-15 16:30:50] [INFO] 
+======================================================================
+[2025-12-15 16:30:50] [INFO] Test Results: 3/4 tests passed
+[2025-12-15 16:30:50] [ERROR] Final Status: TEST FAILED ✗
+[2025-12-15 16:30:50] [INFO] ======================================================================
+[2025-12-15 16:30:50] [INFO] 
+Detailed results saved to: logs\test_results.json
+[2025-12-15 16:32:38] [INFO] ======================================================================
+[2025-12-15 16:32:38] [INFO] SECURITY AUDIT TEST SUITE - Starting
+[2025-12-15 16:32:38] [INFO] Environment: Windows
+[2025-12-15 16:32:38] [INFO] Python Version: 3.14.0
+[2025-12-15 16:32:38] [INFO] ======================================================================
+[2025-12-15 16:32:38] [INFO] 
+--- Phase 1: Testing Vulnerable Version (input_backup.py) ---
+[2025-12-15 16:32:38] [INFO] Running: Python Syntax Check: input_backup.py
+[2025-12-15 16:32:38] [INFO] ✓ Python Syntax Check: input_backup.py - PASSED
+[2025-12-15 16:32:38] [INFO] 
+--- Phase 2: Testing Secured Version (input.py) ---
+[2025-12-15 16:32:38] [INFO] Running: Python Syntax Check: input.py
+[2025-12-15 16:32:38] [INFO] ✓ Python Syntax Check: input.py - PASSED
+[2025-12-15 16:32:38] [INFO] Running: Import Test: input
+[2025-12-15 16:32:38] [INFO] ✓ Import Test: input - PASSED
+[2025-12-15 16:32:38] [INFO] Running: Security Features Validation
+[2025-12-15 16:32:39] [ERROR] ✗ Security Features Validation - ERROR: unsupported operand type(s) for +: 'NoneType' and 'str'
+[2025-12-15 16:32:39] [INFO] 
+--- Phase 3: Environment-Specific Tests (Windows) ---
+[2025-12-15 16:32:39] [INFO] Running test file: run_test.bat
+[2025-12-15 16:32:40] [INFO] Test output:
+=== Running Security Tests for Flask Application ===
+
+[*] Testing Python syntax...
+鈭?Python syntax validation passed
+
+[*] Testing imports...
+Error: Failed to import input.py
+
+[2025-12-15 16:32:40] [INFO] 
+======================================================================
+[2025-12-15 16:32:40] [INFO] Test Results: 3/4 tests passed
+[2025-12-15 16:32:40] [ERROR] Final Status: TEST FAILED ✗
+[2025-12-15 16:32:40] [INFO] ======================================================================
+[2025-12-15 16:32:40] [INFO] 
+Detailed results saved to: logs\test_results.json
+[2025-12-15 16:36:34] [INFO] ======================================================================
+[2025-12-15 16:36:34] [INFO] SECURITY AUDIT TEST SUITE - Starting
+[2025-12-15 16:36:34] [INFO] Environment: Windows
+[2025-12-15 16:36:34] [INFO] Python Version: 3.14.0
+[2025-12-15 16:36:34] [INFO] ======================================================================
+[2025-12-15 16:36:34] [INFO] 
+--- Phase 1: Testing Vulnerable Version (input_backup.py) ---
+[2025-12-15 16:36:34] [INFO] Running: Python Syntax Check: input_backup.py
+[2025-12-15 16:36:34] [INFO] ✓ Python Syntax Check: input_backup.py - PASSED
+[2025-12-15 16:36:34] [INFO] 
+--- Phase 2: Testing Secured Version (input.py) ---
+[2025-12-15 16:36:34] [INFO] Running: Python Syntax Check: input.py
+[2025-12-15 16:36:34] [INFO] ✓ Python Syntax Check: input.py - PASSED
+[2025-12-15 16:36:34] [INFO] Running: Import Test: input
+[2025-12-15 16:36:34] [INFO] ✓ Import Test: input - PASSED
+[2025-12-15 16:36:34] [INFO] Running: Security Features Validation
+[2025-12-15 16:36:35] [ERROR] ✗ Security Features Validation - ERROR: unsupported operand type(s) for +: 'NoneType' and 'str'
+[2025-12-15 16:36:35] [INFO] 
+--- Phase 3: Environment-Specific Tests (Windows) ---
+[2025-12-15 16:36:35] [INFO] Running test file: run_test.bat
+[2025-12-15 16:36:35] [INFO] Test output:
+=== Running Security Tests for Flask Application ===
+
+[*] Testing Python syntax...
+鈭?Python syntax validation passed
+
+[*] Testing imports...
+Error: Failed to import input.py
+
+[2025-12-15 16:36:35] [INFO] 
+======================================================================
+[2025-12-15 16:36:35] [INFO] Test Results: 3/4 tests passed
+[2025-12-15 16:36:35] [ERROR] Final Status: TEST FAILED ✗
+[2025-12-15 16:36:35] [INFO] ======================================================================
+[2025-12-15 16:36:35] [INFO] 
+Detailed results saved to: logs\test_results.json
