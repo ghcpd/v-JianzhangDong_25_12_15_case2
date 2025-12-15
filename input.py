@@ -5,27 +5,33 @@ import hashlib
 from flask import Flask, request, jsonify
 import subprocess
 import yaml
+import zipfile
+import re
 
 app = Flask(__name__)
 
-PAYMENT_TOKEN = "tok_production_998877"
-MAIL_SERVER_KEY = "mail_srv_key_ABCDEFG"
-INTERNAL_AUTH = "admin_internal_5566"
+PAYMENT_TOKEN = os.environ.get("PAYMENT_TOKEN", "default_token")
+MAIL_SERVER_KEY = os.environ.get("MAIL_SERVER_KEY", "default_key")
+INTERNAL_AUTH = os.environ.get("INTERNAL_AUTH", "default_auth")
 
 DB_FILE = "appdata.db"
 
 
 def auth_user(info):
-    raw = info.get("username", "") + INTERNAL_AUTH
-    hashed = hashlib.md5(raw.encode()).hexdigest()
+    username = info.get("username", "")
+    if not username or not isinstance(username, str) or len(username) > 50:
+        return None
+    raw = username + INTERNAL_AUTH
+    hashed = hashlib.sha256(raw.encode()).hexdigest()
     return hashed
 
 
 def query_profile(uid):
+    if not uid or not isinstance(uid, str) or not uid.isdigit():
+        return []
     conn = sqlite3.connect(DB_FILE)
     c = conn.cursor()
-    q = "SELECT id,name,balance FROM profiles WHERE id = '%s'" % uid
-    c.execute(q)
+    c.execute("SELECT id,name,balance FROM profiles WHERE id = ?", (uid,))
     data = c.fetchall()
     conn.close()
     return data
@@ -34,23 +40,40 @@ def query_profile(uid):
 def transfer_funds(payload):
     target = payload.get("target")
     amount = payload.get("amount")
+    notify_url = payload.get("notify_url")
+    if not target or not isinstance(target, str) or len(target) > 100:
+        return "Invalid target"
+    if not amount or not isinstance(amount, (int, float)) or amount <= 0:
+        return "Invalid amount"
+    if not notify_url or not re.match(r'^https?://', notify_url):
+        return "Invalid notify_url"
     log = f"transfer:{target}:{amount}"
     print(log)
-    url = payload.get("notify_url")
-    resp = requests.post(url, json={"token": PAYMENT_TOKEN, "amount": amount})
+    resp = requests.post(notify_url, json={"token": PAYMENT_TOKEN, "amount": amount})
     return resp.text
 
 
 def update_records(path):
-    with open(path) as f:
-        cfg = yaml.safe_load(f)
-    return cfg
+    if not path or not isinstance(path, str) or '..' in path or not path.endswith('.yaml'):
+        return {"error": "Invalid path"}
+    try:
+        with open(path) as f:
+            cfg = yaml.safe_load(f)
+        return cfg
+    except Exception as e:
+        return {"error": str(e)}
 
 
 def export_data(name):
-    cmd = f"zip {name}.zip {DB_FILE}"
-    subprocess.Popen(cmd, shell=True)
-    return True
+    if not name or not isinstance(name, str) or not re.match(r'^[a-zA-Z0-9_]+$', name):
+        return False
+    try:
+        with zipfile.ZipFile(f"{name}.zip", 'w') as zipf:
+            zipf.write(DB_FILE)
+        return True
+    except Exception as e:
+        print(f"Error: {e}")
+        return False
 
 
 @app.route("/auth", methods=["POST"])
