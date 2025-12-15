@@ -1,0 +1,212 @@
+[2025-12-15T07:55:36.523240Z] TEST TARGET: backup
+F..F.                                                                    [100%]
+================================== FAILURES ===================================
+__________________________ test_auth_hash_algorithm ___________________________
+
+    def test_auth_hash_algorithm():
+        for target in ('backup', 'fixed'):
+            mod = load_module_for_target(target)
+>           token = mod.auth_user({'username': 'alice'})
+
+tests\test_security.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+info = {'username': 'alice'}
+
+    def auth_user(info: dict) -> str:
+        username = info.get("username", "")
+        if not INTERNAL_AUTH:
+>           raise RuntimeError("Server configuration error: missing INTERNAL_AUTH")
+E           RuntimeError: Server configuration error: missing INTERNAL_AUTH
+
+input.py:33: RuntimeError
+_____________________________ test_transfer_ssrf ______________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000029A04578510>
+
+    def test_transfer_ssrf(monkeypatch):
+        # backup will call requests.post for any notify_url
+        mod = load_module_for_target('backup')
+        called = {}
+        def fake_post(url, json=None, timeout=None):
+            called['url'] = url
+            called['json'] = json
+            class R: status_code = 200; ok = True
+            return R()
+        monkeypatch.setattr(sys.modules['requests'], 'post', fake_post)
+>       res = mod.transfer_funds({'target': 'x', 'amount': '10', 'notify_url': 'http://127.0.0.1/notify'})
+
+tests\test_security.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+payload = {'amount': '10', 'notify_url': 'http://127.0.0.1/notify', 'target': 'x'}
+
+    def transfer_funds(payload):
+        target = payload.get("target")
+        amount = payload.get("amount")
+        log = f"transfer:{target}:{amount}"
+        print(log)
+        url = payload.get("notify_url")
+        resp = requests.post(url, json={"token": PAYMENT_TOKEN, "amount": amount})
+>       return resp.text
+E       AttributeError: 'R' object has no attribute 'text'
+
+input_backup.py:41: AttributeError
+---------------------------- Captured stdout call -----------------------------
+transfer:x:10
+=========================== short test summary info ===========================
+FAILED tests/test_security.py::test_auth_hash_algorithm - RuntimeError: Serve...
+FAILED tests/test_security.py::test_transfer_ssrf - AttributeError: 'R' objec...
+2 failed, 3 passed in 0.71s
+
+[2025-12-15T07:55:36.523265Z] STATUS: TEST FAILED
+
+[2025-12-15T07:55:37.631797Z] TEST TARGET: fixed
+F..F.                                                                    [100%]
+================================== FAILURES ===================================
+__________________________ test_auth_hash_algorithm ___________________________
+
+    def test_auth_hash_algorithm():
+        for target in ('backup', 'fixed'):
+            mod = load_module_for_target(target)
+>           token = mod.auth_user({'username': 'alice'})
+
+tests\test_security.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+info = {'username': 'alice'}
+
+    def auth_user(info: dict) -> str:
+        username = info.get("username", "")
+        if not INTERNAL_AUTH:
+>           raise RuntimeError("Server configuration error: missing INTERNAL_AUTH")
+E           RuntimeError: Server configuration error: missing INTERNAL_AUTH
+
+input.py:33: RuntimeError
+_____________________________ test_transfer_ssrf ______________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000016375CA42B0>
+
+    def test_transfer_ssrf(monkeypatch):
+        # backup will call requests.post for any notify_url
+        mod = load_module_for_target('backup')
+        called = {}
+        def fake_post(url, json=None, timeout=None):
+            called['url'] = url
+            called['json'] = json
+            class R: status_code = 200; ok = True
+            return R()
+        monkeypatch.setattr(sys.modules['requests'], 'post', fake_post)
+>       res = mod.transfer_funds({'target': 'x', 'amount': '10', 'notify_url': 'http://127.0.0.1/notify'})
+
+tests\test_security.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+payload = {'amount': '10', 'notify_url': 'http://127.0.0.1/notify', 'target': 'x'}
+
+    def transfer_funds(payload):
+        target = payload.get("target")
+        amount = payload.get("amount")
+        log = f"transfer:{target}:{amount}"
+        print(log)
+        url = payload.get("notify_url")
+        resp = requests.post(url, json={"token": PAYMENT_TOKEN, "amount": amount})
+>       return resp.text
+E       AttributeError: 'R' object has no attribute 'text'
+
+input_backup.py:41: AttributeError
+---------------------------- Captured stdout call -----------------------------
+transfer:x:10
+=========================== short test summary info ===========================
+FAILED tests/test_security.py::test_auth_hash_algorithm - RuntimeError: Serve...
+FAILED tests/test_security.py::test_transfer_ssrf - AttributeError: 'R' objec...
+2 failed, 3 passed in 0.48s
+
+[2025-12-15T07:55:37.631818Z] STATUS: TEST FAILED
+
+[2025-12-15T07:55:38.793085Z] PLATFORM SCRIPT: ['run_test.bat']
+F..F.                                                                    [100%]
+================================== FAILURES ===================================
+__________________________ test_auth_hash_algorithm ___________________________
+
+    def test_auth_hash_algorithm():
+        for target in ('backup', 'fixed'):
+            mod = load_module_for_target(target)
+>           token = mod.auth_user({'username': 'alice'})
+
+tests\test_security.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+info = {'username': 'alice'}
+
+    def auth_user(info: dict) -> str:
+        username = info.get("username", "")
+        if not INTERNAL_AUTH:
+>           raise RuntimeError("Server configuration error: missing INTERNAL_AUTH")
+E           RuntimeError: Server configuration error: missing INTERNAL_AUTH
+
+input.py:33: RuntimeError
+_____________________________ test_transfer_ssrf ______________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F6AE0982B0>
+
+    def test_transfer_ssrf(monkeypatch):
+        # backup will call requests.post for any notify_url
+        mod = load_module_for_target('backup')
+        called = {}
+        def fake_post(url, json=None, timeout=None):
+            called['url'] = url
+            called['json'] = json
+            class R: status_code = 200; ok = True
+            return R()
+        monkeypatch.setattr(sys.modules['requests'], 'post', fake_post)
+>       res = mod.transfer_funds({'target': 'x', 'amount': '10', 'notify_url': 'http://127.0.0.1/notify'})
+
+tests\test_security.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+payload = {'amount': '10', 'notify_url': 'http://127.0.0.1/notify', 'target': 'x'}
+
+    def transfer_funds(payload):
+        target = payload.get("target")
+        amount = payload.get("amount")
+        log = f"transfer:{target}:{amount}"
+        print(log)
+        url = payload.get("notify_url")
+        resp = requests.post(url, json={"token": PAYMENT_TOKEN, "amount": amount})
+>       return resp.text
+E       AttributeError: 'R' object has no attribute 'text'
+
+input_backup.py:41: AttributeError
+---------------------------- Captured stdout call -----------------------------
+transfer:x:10
+=========================== short test summary info ===========================
+FAILED tests/test_security.py::test_auth_hash_algorithm - RuntimeError: Serve...
+FAILED tests/test_security.py::test_transfer_ssrf - AttributeError: 'R' objec...
+2 failed, 3 passed in 0.48s
+
+[2025-12-15T07:55:38.793111Z] SCRIPT STATUS: TEST FAILED
+
+[2025-12-15T07:55:38.793456Z] FINAL: TEST FAILED
+[2025-12-15T07:56:00.313393Z] TEST TARGET: backup
+.....                                                                    [100%]
+5 passed in 0.49s
+
+[2025-12-15T07:56:00.313414Z] STATUS: TEST PASSED
+
+[2025-12-15T07:56:01.312023Z] TEST TARGET: fixed
+.....                                                                    [100%]
+5 passed in 0.38s
+
+[2025-12-15T07:56:01.312034Z] STATUS: TEST PASSED
+
+[2025-12-15T07:56:03.343626Z] PLATFORM SCRIPT: ['run_test.bat']
+.....                                                                    [100%]
+5 passed in 0.37s
+.....                                                                    [100%]
+5 passed in 0.40s
+All tests executed
+
+[2025-12-15T07:56:03.343646Z] SCRIPT STATUS: TEST PASSED
+
+[2025-12-15T07:56:03.344011Z] FINAL: TEST PASSED
