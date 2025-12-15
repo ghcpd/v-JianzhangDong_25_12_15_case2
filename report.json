@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "total_vulnerabilities": 10,
+    "critical": 1,
+    "high": 6,
+    "medium": 3,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [11,12,13],
+      "original": "PAYMENT_TOKEN = \"tok_production_998877\"\nMAIL_SERVER_KEY = \"mail_srv_key_ABCDEFG\"\nINTERNAL_AUTH = \"admin_internal_5566\"",
+      "updated": "PAYMENT_TOKEN = os.getenv(\"PAYMENT_TOKEN\")\nMAIL_SERVER_KEY = os.getenv(\"MAIL_SERVER_KEY\")\nINTERNAL_AUTH = os.getenv(\"INTERNAL_AUTH\")",
+      "fix_explanation": "Hardcoded secrets were moved to environment variables. This prevents leakage through source control and allows secure secret rotation. Severity: High."
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [18,19,20],
+      "original": "raw = info.get(\"username\", \"\") + INTERNAL_AUTH\nhashed = hashlib.md5(raw.encode()).hexdigest()",
+      "updated": "token = hmac.new(INTERNAL_AUTH.encode(), msg=username.encode(), digestmod=hashlib.sha256).hexdigest()",
+      "fix_explanation": "Replaced insecure MD5-based token with HMAC-SHA256 using the server secret. MD5 is not suitable for authentication tokens. Severity: Medium."
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [24,25,26,27,28,29,30,31],
+      "original": "conn = sqlite3.connect(DB_FILE)\nc = conn.cursor()\nq = \"SELECT id,name,balance FROM profiles WHERE id = '%s'\" % uid\nc.execute(q)\ndata = c.fetchall()",
+      "updated": "conn = sqlite3.connect(DB_FILE)\nconn.row_factory = sqlite3.Row\nc = conn.cursor()\nq = \"SELECT id,name,balance FROM profiles WHERE id = ?\"\nc.execute(q, (uid_int,))\nrows = c.fetchall()\nreturn [dict(r) for r in rows]",
+      "fix_explanation": "Parameterized queries and input validation (uid must be integer) prevent SQL injection. Severity: High."
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [34,35,36,37,38,39,40,41],
+      "original": "target = payload.get(\"target\")\namount = payload.get(\"amount\")\nlog = f\"transfer:{target}:{amount}\"\nprint(log)\nurl = payload.get(\"notify_url\")\nresp = requests.post(url, json={\"token\": PAYMENT_TOKEN, \"amount\": amount})\nreturn resp.text",
+      "updated": "validate amount for positivity, validate notify_url scheme and allowed domains, use requests.post with timeout and handle exceptions, return sanitized result dict instead of external body",
+      "fix_explanation": "Adding input validation, domain allow-list and timeout prevents SSRF and ensures safer behavior when notifying third parties. Also removed printing of potentially sensitive info. Severity: High."
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [44,45,46,47],
+      "original": "with open(path) as f:\n    cfg = yaml.safe_load(f)\nreturn cfg",
+      "updated": "restrict to './configs' directory, validate filename with regex, join path safely, verify existence, then yaml.safe_load",
+      "fix_explanation": "Restricting file reads to a dedicated configs directory and validating filenames prevents arbitrary file reads and path traversal. Severity: High."
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [50,51,52],
+      "original": "cmd = f\"zip {name}.zip {DB_FILE}\"\nsubprocess.Popen(cmd, shell=True)\nreturn True",
+      "updated": "use zipfile.ZipFile to create archive, validate name with regex, avoid shell and subprocess entirely, return archive filename",
+      "fix_explanation": "Replacing shell invocation with Python's zipfile eliminates command injection risk and removes the need for shell=True. Severity: Critical."
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [87,88],
+      "original": "if __name__ == \"__main__\":\n    app.run(debug=True)",
+      "updated": "app.run(debug=os.getenv(\"FLASK_DEBUG\", \"False\").lower() == \"true\")",
+      "fix_explanation": "Disabled debug mode by default and made it controllable via an environment variable to avoid exposing a debug console in production. Severity: High."
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [56,62,68,74,80],
+      "original": "endpoints had no authentication checks",
+      "updated": "added require_api_key decorator and applied to sensitive endpoints (profile, transfer, config, export), checks X-API-Key header against API_KEY env var",
+      "fix_explanation": "Adding authentication prevents unauthorized access to sensitive operations and data. Severity: High."
+    },
+    {
+      "id": 9,
+      "file": "input.py",
+      "line_numbers": [37,38],
+      "original": "log = f\"transfer:{target}:{amount}\"\nprint(log)",
+      "updated": "use logging.info("No notify_url provided") or logging.exception on errors; avoid printing sensitive details",
+      "fix_explanation": "Removed plaintext console logging of potentially sensitive transaction data and used structured logging instead. Severity: Medium."
+    },
+    {
+      "id": 10,
+      "file": "input.py",
+      "line_numbers": [34,44,50],
+      "original": "no input validation for amounts, filenames, or export names",
+      "updated": "add validation for amount (float>0), filename pattern matching for YAML, and export name regex",
+      "fix_explanation": "Explicit input validation reduces the attack surface and prevents incorrect or malicious inputs. Severity: Medium."
+    }
+  ]
+}
