@@ -1,0 +1,67 @@
+{
+  "summary": {
+    "total_vulnerabilities": 7,
+    "critical": 2,
+    "high": 2,
+    "medium": 2,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [11,12,13],
+      "original": "PAYMENT_TOKEN = \"tok_production_998877\"\nMAIL_SERVER_KEY = \"mail_srv_key_ABCDEFG\"\nINTERNAL_AUTH = \"admin_internal_5566\"",
+      "updated": "PAYMENT_TOKEN = os.environ.get(\"PAYMENT_TOKEN\")\nMAIL_SERVER_KEY = os.environ.get(\"MAIL_SERVER_KEY\")\nINTERNAL_AUTH = os.environ.get(\"INTERNAL_AUTH\")",
+      "fix_explanation": "Hardcoded secrets removed; credentials are loaded from environment variables instead of being embedded in code, preventing accidental leakage or repository exposure."
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [18,19,20,21,22,24,25,26],
+      "original": "def auth_user(info):\n    raw = info.get(\"username\", \"\") + INTERNAL_AUTH\n    hashed = hashlib.md5(raw.encode()).hexdigest()\n    return hashed",
+      "updated": "def auth_user(info):\n    # Use HMAC-SHA256 with secret key for token generation (stronger than MD5)\n    username = info.get(\"username\", \"\")\n    if INTERNAL_AUTH is None:\n        raise ValueError(\"INTERNAL_AUTH is not set\")\n    import hmac\n    hashed = hmac.new(INTERNAL_AUTH.encode(), username.encode(), hashlib.sha256).hexdigest()\n    return hashed",
+      "fix_explanation": "Switched from insecure MD5 hashing to HMAC-SHA256 keyed hashing for token generation. MD5 is weak and should not be used for security purposes."
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [32,33],
+      "original": "q = \"SELECT id,name,balance FROM profiles WHERE id = '%s'\" % uid\n        c.execute(q)",
+      "updated": "q = \"SELECT id,name,balance FROM profiles WHERE id = ?\"\n        c.execute(q, (uid,))",
+      "fix_explanation": "Avoid SQL injection by parameterizing the query instead of string formatting. This prevents malicious input from injecting SQL code."
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [39,40,41,42,43,44,45,46,47,48,49,50,51,52],
+      "original": "def transfer_funds(payload):\n    target = payload.get(\"target\")\n    amount = payload.get(\"amount\")\n    log = f\"transfer:{target}:{amount}\"\n    print(log)\n    url = payload.get(\"notify_url\")\n    resp = requests.post(url, json={\"token\": PAYMENT_TOKEN, \"amount\": amount})\n    return resp.text",
+      "updated": "def transfer_funds(payload):\n    target = payload.get(\"target\")\n    amount = payload.get(\"amount\")\n    log = f\"transfer:{target}:{amount}\"\n    print(log)\n    # Validate notify_url to prevent SSRF: allow only https URLs\n    url = payload.get(\"notify_url\")\n    from urllib.parse import urlparse\n    parsed = urlparse(url or \"\")\n    if parsed.scheme != \"https\":\n        raise ValueError(\"notify_url must be an HTTPS URL\")\n    # Use a timeout and verify SSL\n    resp = requests.post(url, json={\"token\": PAYMENT_TOKEN, \"amount\": amount}, timeout=5)\n    return resp.text",
+      "fix_explanation": "Added HTTPS-only validation and a timeout to the outgoing HTTP request to mitigate SSRF and prevent hanging requests."
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [55,56,57,58,59,60,61,62,63,64,65],
+      "original": "def update_records(path):\n    with open(path) as f:\n        cfg = yaml.safe_load(f)\n    return cfg",
+      "updated": "def update_records(path):\n    # Only allow files under the 'configs' directory to avoid path traversal\n    base_dir = os.path.abspath(os.path.join(os.getcwd(), \"configs\"))\n    full_path = os.path.abspath(path)\n    if not full_path.startswith(base_dir + os.sep):\n        raise ValueError(\"Invalid config path\")\n    if not os.path.exists(full_path):\n        raise ValueError(\"Config file not found\")\n    with open(full_path) as f:\n        cfg = yaml.safe_load(f)\n    return cfg",
+      "fix_explanation": "Added validation to ensure the provided config file resides inside a safe base directory and exists, preventing path traversal and arbitrary file reads."
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [68,69,70,71,72,73,74,75,76],
+      "original": "def export_data(name):\n    cmd = f\"zip {name}.zip {DB_FILE}\"\n    subprocess.Popen(cmd, shell=True)\n    return True",
+      "updated": "def export_data(name):\n    # Ensure the exported name is safe: allow only alphanumeric, underscores, hyphens\n    import re\n    if not re.match(r'^[\\w\\-]+$', name):\n        raise ValueError(\"Invalid export name\")\n    cmd = [\"zip\", f\"{name}.zip\", DB_FILE]\n    # Avoid shell=True to prevent command injection\n    subprocess.run(cmd, check=True)\n    return True",
+      "fix_explanation": "Prevented command injection by avoiding shell=True and validating the filename before constructing the command."
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [110],
+      "original": "app.run(debug=True)",
+      "updated": "app.run(debug=False)",
+      "fix_explanation": "Disabled debug mode in production to avoid leaking stack traces and sensitive debug info to clients."
+    }
+  ]
+}
